@@ -1,0 +1,11 @@
+*.idea
+backend/parking_venv
+**/__pycache__/
+.ruff_cache
+.vscode
+certs
+info
+.logging.dev.yaml
+.test.env
+.env
+logs/*

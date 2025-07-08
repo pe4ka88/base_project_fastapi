@@ -1,0 +1,62 @@
+version: 1
+disable_existing_loggers: False
+
+formatters:
+    simple:
+        format: "[%(levelname)s][%(asctime)s] %(message)s"
+        datefmt: "%Y-%m-%d %H:%M:%S"
+    detailed:
+        format: "[%(levelname)s][%(asctime)s][%(filename)s:%(funcName)s:%(lineno)d] %(message)s"
+        datefmt: "%Y-%m-%d %H:%M:%S"
+    json:
+        format: '[{"asctime": "%(asctime)s", "created": "%(created)f", "filename": "%(filename)s", "funcName": "%(funcName)s", "levelname": "%(levelname)s", "levelno": "%(levelno)s", "lineno": "%(lineno)d", "message": "%(message)s", "module": "%(module)s", "msec": "%(msecs)d", "name": "%(name)s", "pathname": "%(pathname)s", "process": "%(process)d", "processName": "%(processName)s", "relativeCreated": "%(relativeCreated)d", "thread": "%(thread)d", "threadName": "%(threadName)s", "exc_info": "%(exc_info)s"}]'
+        datefmt: "%Y-%m-%d %H:%M:%S"
+
+    colored:
+        format: "%(log_color)s[%(levelname)s]%(reset)s    [%(asctime)s] %(message)s"
+        datefmt: "%Y-%m-%d %H:%M:%S"
+        class: colorlog.ColoredFormatter
+        log_colors:
+            DEBUG: "cyan"
+            INFO: "green"
+            WARNING: "yellow"
+            ERROR: "red"
+            CRITICAL: "bold_red"
+
+handlers:
+    console:
+        class: logging.StreamHandler
+        level: DEBUG
+        formatter: colored
+        stream: ext://sys.stdout
+
+    file:
+        class: logging.handlers.TimedRotatingFileHandler
+        level: DEBUG
+        formatter: detailed
+        filename: logs/app.log
+        encoding: utf-8
+        when: midnight
+        backupCount: 4
+        interval: 1
+
+
+    json_file:
+        class: logging.handlers.TimedRotatingFileHandler
+        level: INFO
+        formatter: json
+        filename: logs/app.json.log
+        encoding: utf-8
+        when: midnight
+        backupCount: 2
+        interval: 1
+
+loggers:
+    app:
+        level: DEBUG
+        handlers: [console, file, json_file]
+        propagate: no
+
+root:
+    level: INFO
+    handlers: [console, file, json_file]
