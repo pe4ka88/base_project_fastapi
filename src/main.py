@@ -1,24 +1,14 @@
-from contextlib import asynccontextmanager
-
 import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
-from config import settings
-from core.loggers import set_logging
-from healthcheck.router import healthcheck_router
-from middleware import LoggingMiddleware
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    set_logging()
-    yield
-
+from src.config import settings
+from src.healthcheck.router import healthcheck_router
+from src.lifespan import app_lifespan
+from src.middleware import LoggingMiddleware
 
 app = FastAPI(
     debug=settings.debug,
-    lifespan=lifespan,
+    lifespan=app_lifespan,
 )
 
 

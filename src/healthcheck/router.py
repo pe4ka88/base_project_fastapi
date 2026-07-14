@@ -1,6 +1,5 @@
 from fastapi import APIRouter
-
-from .schemas import HealthcheckResponseSchema
+from src.healthcheck.schemas import HealthcheckResponseSchema
 
 healthcheck_router = APIRouter()
 

@@ -2,8 +2,7 @@ import logging.config
 import os
 
 import yaml
-
-from config import settings
+from src.config import settings
 
 __all__ = ("set_logging",)
 
